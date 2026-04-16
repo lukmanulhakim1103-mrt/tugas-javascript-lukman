@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator parkir mall</title>
+</head>
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    header h1 {
+        margin-bottom: 10px;
+        color: #333;
+    }
+    
+    nav a {
+        text-decoration: none;
+        margin-right: 10px;
+    }
+
+    a{
+        color: black;
+        background: #007BFF;
+        padding: 5px 10px;
+        transition: all 0.3s ease;
+        border-radius: 10px;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    a:hover {
+        background: #0056b3;
+        color: white;
+        box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .info {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .ket {
+        margin-top: 20px;
+        max-width: 600px;
+        text-align: left;
+    }
+</style>
+<body>
+    <header>
+        <h1>Tugas JS</h1>
+        <nav>
+            <a href="index.html">Sistem Penilaian Ujian Sekolah</a>
+            <a href="latihan2.html">Sistem parkir</a>
+            <a href="latihan3.html">Kasir warung kopi</a>
+        </nav>
+    </header>
+
+    <div class="info">
+        <h1>Name : Lukmanul Hakim</h1>
+        <h1>class : X Rpl </h1>
+    </div>
+
+    <div class="ket">
+        <h1>Keterangan :</h1>
+        <p>1. Tarif parkir untuk motor : Rp. 2000 untuk jam pertama, Rp. 1000 untuk setiap jam berikutnya, dengan tarif maksimum Rp. 10000.</p>
+        <p>2. Tarif parkir untuk mobil : Rp. 5000 untuk jam pertama, Rp. 3000 untuk setiap jam berikutnya, dengan tarif maksimum Rp. 25000.</p>
+        <p>3. Jika kartu hilang, denda sebesar Rp. 5000 akan dikenakan, dan diskon member tidak berlaku.</p>
+        <p>4. Member mendapatkan diskon 15% dari total tarif parkir.</p>
+    </div>
+
+    <script>
+        let kendaraan = prompt("Jenis kendaraan (mobil/motor) :");
+        let durasi = parseInt(prompt("Durasi parkir (dalam jam, bisa di desimal) :"));
+        let member = confirm("Member ? Ok = ya, Cancel = tidak)");
+        let kartuHilang = confirm("Apakah kartu hilang? (Ok = ya, Cancel = tidak)");
+
+        let durasiBulat = Math.ceil(durasi);
+        let tarifAwal, tarifPerJam, tarifMax;
+
+        if (kendaraan === "motor") {
+            tarifAwal = 2000;
+            tarifPerJam = 1000;
+            tarifMax = 10000;
+        } else if (kendaraan === "mobil") {
+            tarifAwal = 5000;
+            tarifPerJam = 3000;
+            tarifMax = 25000;
+        } else {
+            alert("Jenis kendaraan tidak valid.");
+            console.log("Jenis kendaraan tidak valid.");
+        }
+
+        if (kartuHilang) {
+            console.log("Denda karena kartu hilang : Rp.5000. diskon. (Diskon member tidak berlaku). Total : Rp. 50000");
+        } else {
+            let tarif = durasiBulat <= 1 ? tarifAwal : tarifAwal + (durasiBulat - 1) * tarifPerJam;
+
+            if (tarif > tarifMax) {
+                tarif = tarifMax;
+            }
+
+            let total = member ? Math.floor(tarif * 0.85) : tarif;
+            let keterangan = member ? `Tarif : Rp. ${tarif}. Diskon member 15%. Total : Rp. ${tarif - total}` : `Total : Rp. ${total}`;
+
+            console.log(keterangan);
+        }
+    </script>
+</body>
+</html>

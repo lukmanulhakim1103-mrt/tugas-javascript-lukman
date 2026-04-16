@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Penilaian Ujian Sekolah</title>
+    <style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    header h1 {
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    nav a {
+        text-decoration: none;
+        margin-right: 10px;
+    }
+
+    a{
+        color: black;
+        background: #007BFF;
+        padding: 5px 10px;
+        transition: all 0.3s ease;
+        border-radius: 10px;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    a:hover {
+        background: #0056b3;
+        color: white;
+        box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .info {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .ket {
+        margin-top: 20px;
+        max-width: 600px;
+        text-align: left;
+    }
+</style>
+</head>
+<body>
+    <header>
+        <h1>Tugas JS</h1>
+        <nav>
+            <a href="index.html">Sistem Penilaian Ujian Sekolah</a>
+            <a href="latihan2.html">Sistem parkir</a>
+            <a href="latihan3.html">Kasir warung kopi</a>
+        </nav>
+    </header>
+
+    <div class="info">
+        <h1>Name : Lukmanul Hakim</h1>
+        <h1>class : X Rpl </h1>
+    </div>
+
+    <div class="ket">
+        <p>Penilaian ujian sekolah dengan ketentuan :</p>
+        <ul>
+            <li>Nilai teori dan praktik harus di atas 60 untuk lulus.</li>
+            <li>Nilai akhir dihitung dengan bobot 40% teori dan 60% praktik.</li>
+            <li>Jika nilai akhir di atas 85, maka lulus dengan pujian.</li>
+            <li>Jika nilai praktik di atas 85, maka lulus dengan baik.</li>
+            <li>Jika nilai akhir di atas 75, maka lulus.</li>
+            <li>Jika nilai praktik di atas 75, maka lulus.</li>
+        </ul>
+    </div>
+
+    <script>
+        let teori = parseFloat(prompt("Masukkan nilai Ujian teori (0-100) :"));
+        let praktik = parseFloat(prompt("Masukkan nilai Ujian praktik (0-100) :"));
+        let nilaiAkhir = (teori * 0.4) + (praktik * 0.6);
+        let status = "";
+
+        if (nilaiAkhir < 60) {
+            status = "Tidak Lulus (Nilai teroi tidak memenuhi syarat)";
+        } else if (praktik < 60) {
+            status = "Tidak Lulus (Nilai praktik tidak memenuhi syarat)";
+        } else if (nilaiAkhir >= 85) {
+            status = "Lulus dengan Pujian";
+        } else if (praktik >= 85) {
+            status = "Lulus dengan Baik";
+        } else if (nilaiAkhir >= 75) {
+            status = "Lulus";
+        } else if (praktik >= 75) {
+            status = "Lulus";
+        } else {
+            status = "Tidak Lulus";
+        }
+
+        console.log(`Nilai Akhir : ${nilaiAkhir}. Status : ${status}`);
+    </script>
+</body>
+</html>
